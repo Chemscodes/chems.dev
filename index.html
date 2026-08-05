@@ -227,6 +227,79 @@ nav{
 .srv-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
 .tag{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);background:rgba(255,255,255,.03);padding:4px 9px;border-radius:2px;letter-spacing:1px;border:1px solid var(--border)}
 
+/* ── PROJETS ── */
+.proj{
+  display:grid;grid-template-columns:1fr 1fr;
+  border:1px solid var(--border);background:var(--card);
+  position:relative;overflow:hidden;
+}
+.proj::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),transparent);
+}
+.proj-info{padding:48px 44px;border-right:1px solid var(--border)}
+.proj-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);
+  background:rgba(0,255,136,.07);padding:6px 14px;border-radius:100px;
+  border:1px solid rgba(0,255,136,.12);letter-spacing:1.5px;margin-bottom:24px;
+}
+.proj-title{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-2px;line-height:1;margin-bottom:8px}
+.proj-sub{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:22px}
+.proj-desc{font-size:14px;color:#5a5a70;line-height:1.8;margin-bottom:26px}
+.proj-feats{display:flex;flex-direction:column;gap:9px;margin-bottom:28px}
+.proj-feat{display:flex;align-items:flex-start;gap:11px;font-size:13px;color:#8080a0;line-height:1.55}
+.proj-feat::before{content:'→';color:var(--accent);font-weight:700;font-size:12px;flex-shrink:0}
+.proj-metrics{display:flex;gap:34px;padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:26px}
+.pm-n{font-size:22px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pm-l{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.proj-cta{display:flex;gap:10px;flex-wrap:wrap}
+.proj-cta .btn{padding:12px 22px;font-size:12px}
+
+/* maquette animee */
+.proj-demo{
+  padding:44px 40px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--card2),var(--bg));position:relative;
+}
+.proj-demo::after{
+  content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;
+  background:radial-gradient(circle,rgba(0,255,136,.07),transparent 70%);pointer-events:none;
+}
+.win{
+  width:100%;max-width:330px;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.85);position:relative;z-index:1;
+}
+.win-bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--border);background:rgba(0,0,0,.25)}
+.wd{width:7px;height:7px;border-radius:50%}
+.win-t{font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1.5px;margin-left:6px}
+.win-body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.win-till{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 13px;border-radius:7px;
+  background:linear-gradient(100deg,rgba(0,255,136,.09),rgba(0,170,255,.05));
+  border:1px solid rgba(0,255,136,.13);
+}
+.wt-l{font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.wt-n{font-size:19px;font-weight:800;letter-spacing:-1px;color:var(--accent);margin-top:3px}
+.win-q{display:flex;flex-direction:column;gap:6px;min-height:132px}
+.wrow{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:6px;
+  background:var(--card2);border:1px solid var(--border);
+  animation:wrowin .45s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes wrowin{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.wrow.out{animation:wrowout .45s ease forwards}
+@keyframes wrowout{to{opacity:0;transform:translateX(14px);height:0;padding-top:0;padding-bottom:0;margin-top:-6px}}
+.wav{width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;background:rgba(0,255,136,.1);color:var(--accent);flex-shrink:0}
+.wn{font-size:11px;font-weight:700}
+.wm{font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);margin-top:1px}
+.wst{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;border-radius:100px;white-space:nowrap;transition:all .35s}
+.ws-w{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--border)}
+.ws-c{background:rgba(0,170,255,.12);color:var(--accent2);border:1px solid rgba(0,170,255,.25)}
+.ws-d{background:rgba(0,255,136,.12);color:var(--accent);border:1px solid rgba(0,255,136,.25)}
+.win-cap{font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1px;text-align:center;margin-top:14px;position:relative;z-index:1}
+
 /* ── PROCESS ── */
 .plist{display:flex;flex-direction:column;border:1px solid var(--border)}
 .pitem{
@@ -345,6 +418,10 @@ footer{
   .stats{grid-template-columns:repeat(2,1fr)}
   .sec,.csec{padding:70px 24px}
   .sgrid{grid-template-columns:1fr}
+  .proj{grid-template-columns:1fr}
+  .proj-info{padding:36px 24px;border-right:none;border-bottom:1px solid var(--border)}
+  .proj-demo{padding:32px 24px}
+  .proj-metrics{gap:22px}
   .cgrid{grid-template-columns:1fr;gap:48px}
   .pitem{grid-template-columns:52px 1fr;gap:20px}
   .ptime{display:none}
@@ -362,6 +439,7 @@ footer{
   <div class="logo">chems<span>.dev</span></div>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
+    <li><a href="#projets">Réalisations</a></li>
     <li><a href="#process">Process</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -452,6 +530,75 @@ footer{
       <h3 class="srv-title">Automatisation</h3>
       <p class="srv-desc">Workflows, bots, intégrations API — j'automatise ce qui peut l'être pour te faire gagner du temps et réduire les erreurs.</p>
       <div class="srv-tags"><span class="tag">Python</span><span class="tag">Zapier</span><span class="tag">Make</span><span class="tag">Bots</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section class="sec" id="projets" style="padding-top:0">
+  <p class="stag">Réalisations</p>
+  <h2 class="sh">Mes <em>Projets</em></h2>
+
+  <div class="proj">
+    <div class="proj-info">
+      <div class="proj-badge"><div class="dot"></div>EN PRODUCTION</div>
+      <h3 class="proj-title">Ordimed</h3>
+      <p class="proj-sub">LOGICIEL DE CABINET MÉDICAL • WINDOWS</p>
+      <p class="proj-desc">
+        Un cabinet médical fonctionne à trois postes : l'assistant accueille et encaisse,
+        le médecin consulte et prescrit, le directeur suit la caisse. Ordimed remplace le
+        cahier et le tableur par un poste de travail par rôle, sur une base partagée qui
+        se met à jour en direct.
+      </p>
+      <div class="proj-feats">
+        <div class="proj-feat">Salle d'attente temps réel, partagée entre les trois postes</div>
+        <div class="proj-feat">Ordonnances bilingues français/arabe générées en PDF</div>
+        <div class="proj-feat">Suivi des séances, règlements et caisse du jour</div>
+        <div class="proj-feat">Rappels de rendez-vous envoyés par WhatsApp</div>
+        <div class="proj-feat">Accès à deux niveaux : compte cabinet puis code par profil</div>
+      </div>
+      <div class="proj-metrics">
+        <div><div class="pm-n">14.6k</div><div class="pm-l">lignes Dart</div></div>
+        <div><div class="pm-n">3</div><div class="pm-l">rôles métier</div></div>
+        <div><div class="pm-n">9</div><div class="pm-l">collections</div></div>
+      </div>
+      <div class="srv-tags" style="margin-bottom:26px">
+        <span class="tag">Flutter</span><span class="tag">Dart</span>
+        <span class="tag">Firebase</span><span class="tag">Firestore</span>
+        <span class="tag">PDF</span><span class="tag">Windows</span>
+      </div>
+      <div class="proj-cta">
+        <a href="https://ordimedev.netlify.app/" target="_blank" rel="noopener" class="btn btn-primary">Voir le projet →</a>
+        <a href="https://github.com/Chemscodes/ordimed" target="_blank" rel="noopener" class="btn btn-outline">Code source</a>
+      </div>
+    </div>
+
+    <div class="proj-demo">
+      <div>
+        <div class="win">
+          <div class="win-bar">
+            <span class="wd" style="background:#ff5f57"></span>
+            <span class="wd" style="background:#febc2e"></span>
+            <span class="wd" style="background:#28c840"></span>
+            <span class="win-t">ORDIMED — POSTE ASSISTANT</span>
+          </div>
+          <div class="win-body">
+            <div class="win-till">
+              <div>
+                <div class="wt-l">Recette du jour</div>
+                <div class="wt-n"><span id="od-till">0</span> DA</div>
+              </div>
+              <div style="text-align:right">
+                <div class="wt-l">En file</div>
+                <div class="wt-n" id="od-count">0</div>
+              </div>
+            </div>
+            <div class="wt-l">Salle d'attente</div>
+            <div class="win-q" id="od-queue"></div>
+          </div>
+        </div>
+        <p class="win-cap" id="od-cap">RECONSTITUTION DE L'INTERFACE</p>
+      </div>
     </div>
   </div>
 </section>
@@ -558,12 +705,60 @@ footer{
     const io=new IntersectionObserver(entries=>{
       entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}})
     },{threshold:.08});
-    document.querySelectorAll('.srv,.pitem,.stat,.cmethod,.avail-card').forEach(el=>{
+    document.querySelectorAll('.srv,.pitem,.stat,.cmethod,.avail-card,.proj').forEach(el=>{
       el.style.opacity='0';el.style.transform='translateY(18px)';
       el.style.transition='opacity .65s ease, transform .65s ease';
       io.observe(el);
     });
   }
+
+  // Maquette Ordimed — rejoue une sequence reelle de l'application
+  (function(){
+    const q=document.getElementById('od-queue'),till=document.getElementById('od-till'),
+          cnt=document.getElementById('od-count'),cap=document.getElementById('od-cap');
+    if(!q)return;
+    const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const ppl=[{i:'AB',n:'Amina B.',m:'Suivi — Dr Meriem'},
+               {i:'YK',n:'Youcef K.',m:'Contrôle — Dr Karim'},
+               {i:'SL',n:'Sofia L.',m:'1re visite — Dr Meriem'}];
+    let sum=0,step=0,timer=null,started=false;
+    const fr=n=>n.toLocaleString('fr-FR');
+    const count=()=>cnt.textContent=q.querySelectorAll('.wrow:not(.out)').length;
+    function add(p){
+      const el=document.createElement('div');
+      el.className='wrow';el.setAttribute('data-i',p.i);
+      el.innerHTML='<div class="wav">'+p.i+'</div><div style="flex:1"><div class="wn">'+p.n+
+                   '</div><div class="wm">'+p.m+'</div></div><div class="wst ws-w">en attente</div>';
+      q.appendChild(el);count();
+    }
+    function st(i,c,t){const e=q.querySelector('.wrow[data-i="'+i+'"] .wst');if(e){e.className='wst '+c;e.textContent=t}}
+    function del(i){const r=q.querySelector('.wrow[data-i="'+i+'"]');if(!r)return;r.classList.add('out');count();
+      setTimeout(()=>r.parentNode&&r.parentNode.removeChild(r),470)}
+    function up(to,ms){const from=sum,t0=performance.now();sum=to;
+      (function f(now){const k=Math.min((now-t0)/ms,1),e=1-Math.pow(1-k,3);
+        till.textContent=fr(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f)})(t0)}
+    function reset(){q.innerHTML='';sum=0;till.textContent='0';count();step=0}
+    const sc=[[500,()=>add(ppl[0]),"PATIENT INSCRIT À L'ACCUEIL"],
+              [1400,()=>add(ppl[1]),'SECOND PATIENT EN FILE'],
+              [1400,()=>st('AB','ws-c','en consult.'),'LE MÉDECIN APPELLE'],
+              [1500,()=>add(ppl[2]),'LA FILE SE REMPLIT'],
+              [1400,()=>up(3500,850),'VERSEMENT ENCAISSÉ'],
+              [1500,()=>st('AB','ws-d','reçu'),'SÉANCE DÉCOMPTÉE'],
+              [1200,()=>del('AB'),'PATIENT SORTI DE LA FILE'],
+              [1300,()=>st('YK','ws-c','en consult.'),'AU SUIVANT'],
+              [2200,reset,"RECONSTITUTION DE L'INTERFACE"]];
+    function tick(){const e=sc[step%sc.length];
+      timer=setTimeout(()=>{e[1]();cap.textContent=e[2];step++;tick()},e[0])}
+    if(reduced){add(ppl[0]);add(ppl[1]);add(ppl[2]);st('AB','ws-c','en consult.');
+      till.textContent=fr(3500);cap.textContent="APERÇU DE L'INTERFACE";return}
+    // Ne demarre qu'a l'entree dans l'ecran, et se met en pause en sortant.
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(es=>es.forEach(en=>{
+        if(en.isIntersecting){if(!started){started=true;reset()}tick()}
+        else clearTimeout(timer)
+      }),{threshold:.25}).observe(q.closest('.proj'));
+    } else {reset();tick()}
+  })();
 </script>
 </body>
 </html>
